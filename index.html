@@ -8,7 +8,7 @@
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
   :root {
-    --bg: #0a0c10; --bg2: #12151c; --bg3: #1a1e28;
+    --bg: #0a0c10; --bg2: #12151c;
     --accent: #00e5a0; --accent2: #0090ff;
     --text: #eef0f5; --muted: #7a8094; --border: rgba(255,255,255,0.07); --card: #13161f;
   }
@@ -33,6 +33,8 @@
   .btn-primary:hover { background: #00c988; transform: translateY(-1px); }
   .btn-ghost { background: transparent; color: var(--text); border: 1px solid var(--border); }
   .btn-ghost:hover { border-color: rgba(255,255,255,0.2); transform: translateY(-1px); }
+  .btn-resume { background: transparent; color: var(--accent); border: 1px solid rgba(0,229,160,0.35); }
+  .btn-resume:hover { background: rgba(0,229,160,0.07); transform: translateY(-1px); }
   .hero-stats { display: flex; gap: 3rem; margin-top: 4rem; padding-top: 2.5rem; border-top: 1px solid var(--border); }
   .stat-num { font-family: 'DM Serif Display', serif; font-size: 2rem; color: var(--text); }
   .stat-label { font-size: 12px; color: var(--muted); letter-spacing: 0.08em; margin-top: 2px; }
@@ -84,12 +86,14 @@
   .contact-link { display: flex; align-items: center; justify-content: space-between; background: var(--card); border: 1px solid var(--border); border-radius: 6px; padding: 1.25rem 1.5rem; text-decoration: none; color: var(--text); transition: all 0.2s; }
   .contact-link:hover { border-color: rgba(0,229,160,0.3); transform: translateX(4px); }
   .cl-left { display: flex; align-items: center; gap: 1rem; }
-  .cl-icon { width: 36px; height: 36px; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-family: 'DM Mono', monospace; font-size: 11px; font-weight: 500; }
+  .cl-icon { width: 36px; height: 36px; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-family: 'DM Mono', monospace; font-size: 11px; font-weight: 500; flex-shrink: 0; }
   .cl-icon.email { background: rgba(0,229,160,0.1); color: var(--accent); }
+  .cl-icon.phone { background: rgba(255,255,255,0.05); color: var(--muted); }
   .cl-icon.li { background: rgba(0,144,255,0.1); color: var(--accent2); }
+  .cl-icon.resume { background: rgba(0,229,160,0.1); color: var(--accent); }
   .cl-label { font-size: 14px; font-weight: 500; }
   .cl-sub { font-size: 12px; color: var(--muted); margin-top: 1px; }
-  .cl-arrow { color: var(--muted); font-size: 16px; }
+  .cl-arrow { color: var(--muted); font-size: 16px; flex-shrink: 0; }
   footer { padding: 2rem 3rem; border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
   footer p { font-family: 'DM Mono', monospace; font-size: 12px; color: var(--muted); }
   @keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
@@ -99,6 +103,15 @@
   .hero > *:nth-child(3) { animation-delay: 0.3s; }
   .hero > *:nth-child(4) { animation-delay: 0.4s; }
   .hero > *:nth-child(5) { animation-delay: 0.5s; }
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { gap: 1.25rem; }
+    .hero { padding: 5rem 1.5rem 3rem; }
+    .hero-stats { gap: 1.5rem; flex-wrap: wrap; }
+    section { padding: 3.5rem 1.5rem; }
+    .about-grid { grid-template-columns: 1fr; gap: 2rem; }
+    footer { flex-direction: column; gap: 0.5rem; text-align: center; padding: 1.5rem; }
+  }
 </style>
 </head>
 <body>
@@ -121,6 +134,7 @@
   <div class="hero-btns">
     <a href="#contact" class="btn btn-primary">Get in touch</a>
     <a href="#experience" class="btn btn-ghost">View my work</a>
+    <a href="https://drive.google.com/file/d/1tDctw9SN7eREFGGXOhHPpBoCdCokvlhb/view?usp=sharing" target="_blank" class="btn btn-resume">↓ Resume</a>
   </div>
   <div class="hero-stats">
     <div>
@@ -153,8 +167,9 @@
       <div class="info-row"><span class="info-label">Current role</span><span class="info-val">Software Engineer @ Airtel</span></div>
       <div class="info-row"><span class="info-label">Education</span><span class="info-val">B.Tech CS, AKTU</span></div>
       <div class="info-row"><span class="info-label">Email</span><span class="info-val"><a href="mailto:udit.bahukhandi2002@gmail.com">udit.bahukhandi2002@gmail.com</a></span></div>
+      <div class="info-row"><span class="info-label">Phone</span><span class="info-val"><a href="tel:+918171301672">+91 81713 01672</a></span></div>
       <div class="info-row"><span class="info-label">LinkedIn</span><span class="info-val"><a href="https://linkedin.com/in/udit-bahukhandi" target="_blank">udit-bahukhandi</a></span></div>
-      <div class="info-row"><span class="info-label">Phone</span><span class="info-val">+91 81713 01672</span></div>
+      <div class="info-row"><span class="info-label">Resume</span><span class="info-val"><a href="https://drive.google.com/file/d/1tDctw9SN7eREFGGXOhHPpBoCdCokvlhb/view?usp=sharing" target="_blank">View / Download ↗</a></span></div>
     </div>
   </div>
 </section>
@@ -306,12 +321,32 @@
         </div>
         <span class="cl-arrow">→</span>
       </a>
+      <a href="tel:+918171301672" class="contact-link">
+        <div class="cl-left">
+          <div class="cl-icon phone">tel</div>
+          <div>
+            <div class="cl-label">Phone</div>
+            <div class="cl-sub">+91 81713 01672</div>
+          </div>
+        </div>
+        <span class="cl-arrow">→</span>
+      </a>
       <a href="https://linkedin.com/in/udit-bahukhandi" target="_blank" class="contact-link">
         <div class="cl-left">
           <div class="cl-icon li">in</div>
           <div>
             <div class="cl-label">LinkedIn</div>
             <div class="cl-sub">linkedin.com/in/udit-bahukhandi</div>
+          </div>
+        </div>
+        <span class="cl-arrow">→</span>
+      </a>
+      <a href="https://drive.google.com/file/d/1tDctw9SN7eREFGGXOhHPpBoCdCokvlhb/view?usp=sharing" target="_blank" class="contact-link">
+        <div class="cl-left">
+          <div class="cl-icon resume">↓</div>
+          <div>
+            <div class="cl-label">Resume</div>
+            <div class="cl-sub">View or download on Google Drive</div>
           </div>
         </div>
         <span class="cl-arrow">→</span>

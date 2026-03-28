@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Udit Bahukhandi — Backend Engineer</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --bg: #0a0c10; --bg2: #12151c; --bg3: #1a1e28;
+    --accent: #00e5a0; --accent2: #0090ff;
+    --text: #eef0f5; --muted: #7a8094; --border: rgba(255,255,255,0.07); --card: #13161f;
+  }
+  html { scroll-behavior: smooth; }
+  body { background: var(--bg); color: var(--text); font-family: 'Outfit', sans-serif; font-weight: 400; line-height: 1.7; min-height: 100vh; }
+  nav { position: sticky; top: 0; z-index: 100; display: flex; justify-content: space-between; align-items: center; padding: 1rem 3rem; background: rgba(10,12,16,0.85); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); }
+  .nav-logo { font-family: 'DM Mono', monospace; font-size: 14px; color: var(--accent); letter-spacing: 0.08em; }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a { color: var(--muted); font-size: 13px; text-decoration: none; letter-spacing: 0.05em; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--text); }
+  .hero { min-height: 88vh; display: flex; flex-direction: column; justify-content: center; padding: 6rem 3rem 4rem; position: relative; overflow: hidden; }
+  .hero::before { content: ''; position: absolute; top: -30%; right: -10%; width: 600px; height: 600px; background: radial-gradient(circle, rgba(0,229,160,0.07) 0%, transparent 70%); pointer-events: none; }
+  .hero::after { content: ''; position: absolute; bottom: 10%; left: 5%; width: 400px; height: 400px; background: radial-gradient(circle, rgba(0,144,255,0.05) 0%, transparent 70%); pointer-events: none; }
+  .hero-tag { font-family: 'DM Mono', monospace; font-size: 12px; color: var(--accent); letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 1.5rem; display: flex; align-items: center; gap: 0.75rem; }
+  .hero-tag::before { content: ''; display: block; width: 32px; height: 1px; background: var(--accent); }
+  h1 { font-family: 'DM Serif Display', serif; font-size: clamp(3rem, 7vw, 6rem); line-height: 1.05; font-weight: 400; max-width: 700px; margin-bottom: 1.5rem; }
+  h1 em { color: var(--accent); font-style: italic; }
+  .hero-sub { font-size: 1.1rem; color: var(--muted); max-width: 480px; line-height: 1.8; margin-bottom: 2.5rem; }
+  .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.75rem 1.75rem; border-radius: 4px; font-size: 14px; font-weight: 500; text-decoration: none; letter-spacing: 0.04em; transition: all 0.2s; cursor: pointer; border: none; font-family: 'Outfit', sans-serif; }
+  .btn-primary { background: var(--accent); color: #0a0c10; }
+  .btn-primary:hover { background: #00c988; transform: translateY(-1px); }
+  .btn-ghost { background: transparent; color: var(--text); border: 1px solid var(--border); }
+  .btn-ghost:hover { border-color: rgba(255,255,255,0.2); transform: translateY(-1px); }
+  .hero-stats { display: flex; gap: 3rem; margin-top: 4rem; padding-top: 2.5rem; border-top: 1px solid var(--border); }
+  .stat-num { font-family: 'DM Serif Display', serif; font-size: 2rem; color: var(--text); }
+  .stat-label { font-size: 12px; color: var(--muted); letter-spacing: 0.08em; margin-top: 2px; }
+  section { padding: 5rem 3rem; }
+  .section-tag { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--accent); letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 1rem; display: flex; align-items: center; gap: 0.75rem; }
+  .section-tag::before { content: ''; display: block; width: 24px; height: 1px; background: var(--accent); }
+  h2 { font-family: 'DM Serif Display', serif; font-size: clamp(1.8rem, 4vw, 2.8rem); font-weight: 400; margin-bottom: 3rem; }
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
+  .about-text p { color: var(--muted); line-height: 1.9; margin-bottom: 1rem; font-size: 1.05rem; }
+  .about-text p span { color: var(--text); }
+  .about-card { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 2rem; }
+  .about-card h3 { font-size: 13px; color: var(--muted); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 1.5rem; font-weight: 400; }
+  .info-row { display: flex; justify-content: space-between; padding: 0.75rem 0; border-bottom: 1px solid var(--border); font-size: 14px; }
+  .info-row:last-child { border-bottom: none; }
+  .info-label { color: var(--muted); }
+  .info-val { color: var(--text); font-weight: 500; }
+  .info-val a { color: var(--accent); text-decoration: none; }
+  .info-val a:hover { text-decoration: underline; }
+  .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; }
+  .skill-category { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; transition: border-color 0.2s; }
+  .skill-category:hover { border-color: rgba(0,229,160,0.25); }
+  .skill-cat-title { font-size: 11px; color: var(--accent); letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 1rem; font-family: 'DM Mono', monospace; }
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .skill-tag { font-size: 12px; padding: 0.3rem 0.75rem; border-radius: 3px; background: rgba(255,255,255,0.05); color: var(--muted); border: 1px solid var(--border); font-family: 'DM Mono', monospace; }
+  .exp-timeline { position: relative; }
+  .exp-timeline::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 1px; background: var(--border); }
+  .exp-item { padding-left: 2.5rem; margin-bottom: 3.5rem; position: relative; }
+  .exp-item::before { content: ''; position: absolute; left: -4px; top: 6px; width: 9px; height: 9px; border-radius: 50%; background: var(--accent); border: 2px solid var(--bg); }
+  .exp-title { font-size: 1.15rem; font-weight: 500; color: var(--text); }
+  .exp-company { font-size: 14px; color: var(--accent); margin: 0.25rem 0; }
+  .exp-date { font-family: 'DM Mono', monospace; font-size: 12px; color: var(--muted); }
+  .exp-bullets { list-style: none; margin-top: 1rem; }
+  .exp-bullets li { font-size: 14px; color: var(--muted); line-height: 1.7; padding: 0.4rem 0; padding-left: 1.25rem; position: relative; }
+  .exp-bullets li::before { content: '▸'; position: absolute; left: 0; color: var(--accent); font-size: 11px; top: 6px; }
+  .exp-bullets li strong { color: var(--text); font-weight: 500; }
+  .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; }
+  .project-card { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 2rem; position: relative; overflow: hidden; transition: all 0.3s; }
+  .project-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, var(--accent), var(--accent2)); transform: scaleX(0); transform-origin: left; transition: transform 0.3s; }
+  .project-card:hover { border-color: rgba(0,229,160,0.2); transform: translateY(-2px); }
+  .project-card:hover::before { transform: scaleX(1); }
+  .project-num { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--muted); margin-bottom: 1rem; }
+  .project-name { font-size: 1.15rem; font-weight: 500; margin-bottom: 0.75rem; }
+  .project-desc { font-size: 14px; color: var(--muted); line-height: 1.7; margin-bottom: 1.5rem; }
+  .project-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .project-tag { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--accent); background: rgba(0,229,160,0.08); border: 1px solid rgba(0,229,160,0.15); padding: 0.2rem 0.6rem; border-radius: 3px; }
+  .contact-inner { max-width: 640px; }
+  .contact-inner p { color: var(--muted); font-size: 1.05rem; line-height: 1.8; margin-bottom: 2.5rem; }
+  .contact-links { display: flex; flex-direction: column; gap: 1rem; }
+  .contact-link { display: flex; align-items: center; justify-content: space-between; background: var(--card); border: 1px solid var(--border); border-radius: 6px; padding: 1.25rem 1.5rem; text-decoration: none; color: var(--text); transition: all 0.2s; }
+  .contact-link:hover { border-color: rgba(0,229,160,0.3); transform: translateX(4px); }
+  .cl-left { display: flex; align-items: center; gap: 1rem; }
+  .cl-icon { width: 36px; height: 36px; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-family: 'DM Mono', monospace; font-size: 11px; font-weight: 500; }
+  .cl-icon.email { background: rgba(0,229,160,0.1); color: var(--accent); }
+  .cl-icon.li { background: rgba(0,144,255,0.1); color: var(--accent2); }
+  .cl-label { font-size: 14px; font-weight: 500; }
+  .cl-sub { font-size: 12px; color: var(--muted); margin-top: 1px; }
+  .cl-arrow { color: var(--muted); font-size: 16px; }
+  footer { padding: 2rem 3rem; border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+  footer p { font-family: 'DM Mono', monospace; font-size: 12px; color: var(--muted); }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+  .hero > * { animation: fadeUp 0.6s ease both; }
+  .hero > *:nth-child(1) { animation-delay: 0.1s; }
+  .hero > *:nth-child(2) { animation-delay: 0.2s; }
+  .hero > *:nth-child(3) { animation-delay: 0.3s; }
+  .hero > *:nth-child(4) { animation-delay: 0.4s; }
+  .hero > *:nth-child(5) { animation-delay: 0.5s; }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">UB.dev</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<section class="hero">
+  <div class="hero-tag">Available for new opportunities</div>
+  <h1>Udit<br><em>Bahukhandi</em></h1>
+  <p class="hero-sub">Backend Software Engineer building high-throughput payment systems, microservices, and distributed infrastructure at scale.</p>
+  <div class="hero-btns">
+    <a href="#contact" class="btn btn-primary">Get in touch</a>
+    <a href="#experience" class="btn btn-ghost">View my work</a>
+  </div>
+  <div class="hero-stats">
+    <div>
+      <div class="stat-num">2+</div>
+      <div class="stat-label">Years experience</div>
+    </div>
+    <div>
+      <div class="stat-num">70K+</div>
+      <div class="stat-label">Daily transactions handled</div>
+    </div>
+    <div>
+      <div class="stat-num">~40%</div>
+      <div class="stat-label">API timeout reduction</div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="section-tag">01 — About</div>
+  <h2>Who I am</h2>
+  <div class="about-grid">
+    <div class="about-text">
+      <p>I'm a <span>Backend Software Engineer</span> based in Gurugram, India, currently working at <span>Airtel Payments Bank</span> on payment transaction microservices.</p>
+      <p>I specialize in building <span>resilient, high-performance backend systems</span> — from card network integrations and 3DS authentication flows to real-time order processing and cloud migrations.</p>
+      <p>I thrive in environments where <span>reliability, scalability, and clean architecture</span> matter. I've consistently delivered measurable improvements: cutting API timeouts by 40%, boosting system performance by 55%, and reducing vendor onboarding time by 50%.</p>
+    </div>
+    <div class="about-card">
+      <h3>At a glance</h3>
+      <div class="info-row"><span class="info-label">Location</span><span class="info-val">Delhi / Gurugram, India</span></div>
+      <div class="info-row"><span class="info-label">Current role</span><span class="info-val">Software Engineer @ Airtel</span></div>
+      <div class="info-row"><span class="info-label">Education</span><span class="info-val">B.Tech CS, AKTU</span></div>
+      <div class="info-row"><span class="info-label">Email</span><span class="info-val"><a href="mailto:udit.bahukhandi2002@gmail.com">udit.bahukhandi2002@gmail.com</a></span></div>
+      <div class="info-row"><span class="info-label">LinkedIn</span><span class="info-val"><a href="https://linkedin.com/in/udit-bahukhandi" target="_blank">udit-bahukhandi</a></span></div>
+      <div class="info-row"><span class="info-label">Phone</span><span class="info-val">+91 81713 01672</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="skills" style="background: var(--bg2);">
+  <div class="section-tag">02 — Skills</div>
+  <h2>Tech I work with</h2>
+  <div class="skills-grid">
+    <div class="skill-category">
+      <div class="skill-cat-title">Languages</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Java</span>
+        <span class="skill-tag">JavaScript</span>
+        <span class="skill-tag">Groovy</span>
+      </div>
+    </div>
+    <div class="skill-category">
+      <div class="skill-cat-title">Frameworks</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Spring Boot</span>
+        <span class="skill-tag">Spring Security</span>
+        <span class="skill-tag">JPA</span>
+        <span class="skill-tag">JUnit</span>
+      </div>
+    </div>
+    <div class="skill-category">
+      <div class="skill-cat-title">Cloud & Infra</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Google Cloud</span>
+        <span class="skill-tag">Docker</span>
+        <span class="skill-tag">Microservices</span>
+        <span class="skill-tag">Linux</span>
+      </div>
+    </div>
+    <div class="skill-category">
+      <div class="skill-cat-title">Databases</div>
+      <div class="skill-tags">
+        <span class="skill-tag">MongoDB</span>
+        <span class="skill-tag">MySQL</span>
+        <span class="skill-tag">Oracle DB</span>
+        <span class="skill-tag">Aerospike</span>
+        <span class="skill-tag">Redis</span>
+      </div>
+    </div>
+    <div class="skill-category">
+      <div class="skill-cat-title">Messaging</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Kafka</span>
+        <span class="skill-tag">RabbitMQ</span>
+      </div>
+    </div>
+    <div class="skill-category">
+      <div class="skill-cat-title">Practices</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Agile</span>
+        <span class="skill-tag">REST APIs</span>
+        <span class="skill-tag">Concurrency</span>
+        <span class="skill-tag">SDK Design</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="section-tag">03 — Experience</div>
+  <h2>Where I've worked</h2>
+  <div class="exp-timeline">
+    <div class="exp-item">
+      <div class="exp-title">Software Engineer</div>
+      <div class="exp-company">Airtel Payments Bank</div>
+      <div class="exp-date">Sep 2025 – Present · Gurugram, Haryana</div>
+      <ul class="exp-bullets">
+        <li>Building Java Spring Boot microservices for <strong>payment transaction workflows</strong> focused on scalability and secure processing.</li>
+        <li>Implementing <strong>3DS decoupled authentication</strong> and payment settlement systems compliant with industry standards.</li>
+        <li>Designed REST APIs for bill category discovery, improving payment journey completion by <strong>~20%</strong>.</li>
+        <li>Resolved database lock/contention scenarios, cutting API timeouts by <strong>~40%</strong> and improving system reliability.</li>
+      </ul>
+    </div>
+    <div class="exp-item">
+      <div class="exp-title">Software Engineer</div>
+      <div class="exp-company">Dhani Loans and Services</div>
+      <div class="exp-date">Aug 2023 – Aug 2025 · Gurugram, Haryana</div>
+      <ul class="exp-bullets">
+        <li>Built a RabbitMQ-powered notification system deployed on GKE, boosting system performance by <strong>55%</strong>.</li>
+        <li>Developed basket order functionality driving <strong>30% adoption</strong> while reducing network calls by 25%.</li>
+        <li>Architected a Java SDK for vendor integration, reducing onboarding time by <strong>50%</strong>.</li>
+        <li>Migrated legacy systems to Google Cloud, enhancing scalability and reducing downtime by <strong>50%</strong>.</li>
+        <li>Implemented concurrency control for multi-order transactions, reducing delays by <strong>40%</strong>.</li>
+        <li>Built real-time order dumping services processing <strong>70K+ daily transactions</strong> with minimal latency.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="projects" style="background: var(--bg2);">
+  <div class="section-tag">04 — Projects</div>
+  <h2>Things I've built</h2>
+  <div class="projects-grid">
+    <div class="project-card">
+      <div class="project-num">01 / Fintech</div>
+      <div class="project-name">Trading Solutions Platform</div>
+      <div class="project-desc">Real-time stock market data platform with option chain trading, SSO integration, and multi-platform login — increasing trading efficiency by 25% and cross-platform activity by 15%.</div>
+      <div class="project-tags">
+        <span class="project-tag">Java</span>
+        <span class="project-tag">Spring Boot</span>
+        <span class="project-tag">SSO</span>
+        <span class="project-tag">Real-time</span>
+      </div>
+    </div>
+    <div class="project-card">
+      <div class="project-num">02 / Identity & KYC</div>
+      <div class="project-name">Digital Onboarding System</div>
+      <div class="project-desc">End-to-end digital onboarding pipeline integrating DigiLocker and KRA for identity verification, penny drop for bank validation, and streamlined registration — cutting onboarding time and boosting successful account creation by 30%.</div>
+      <div class="project-tags">
+        <span class="project-tag">DigiLocker</span>
+        <span class="project-tag">KRA</span>
+        <span class="project-tag">Penny Drop</span>
+        <span class="project-tag">Spring Boot</span>
+        <span class="project-tag">KYC</span>
+      </div>
+    </div>
+    <div class="project-card">
+      <div class="project-num">03 / Infrastructure</div>
+      <div class="project-name">GCP Migration & Java SDK</div>
+      <div class="project-desc">Led migration of legacy systems to Google Cloud and architected a Java SDK that cut vendor onboarding time by 50% — deployed across GKE with DevOps collaboration.</div>
+      <div class="project-tags">
+        <span class="project-tag">Google Cloud</span>
+        <span class="project-tag">GKE</span>
+        <span class="project-tag">Java SDK</span>
+        <span class="project-tag">Docker</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="section-tag">05 — Contact</div>
+  <h2>Let's talk</h2>
+  <div class="contact-inner">
+    <p>I'm open to mid-level backend engineering roles at product companies working on challenging distributed systems, fintech, or infrastructure. Feel free to reach out.</p>
+    <div class="contact-links">
+      <a href="mailto:udit.bahukhandi2002@gmail.com" class="contact-link">
+        <div class="cl-left">
+          <div class="cl-icon email">@</div>
+          <div>
+            <div class="cl-label">Email</div>
+            <div class="cl-sub">udit.bahukhandi2002@gmail.com</div>
+          </div>
+        </div>
+        <span class="cl-arrow">→</span>
+      </a>
+      <a href="https://linkedin.com/in/udit-bahukhandi" target="_blank" class="contact-link">
+        <div class="cl-left">
+          <div class="cl-icon li">in</div>
+          <div>
+            <div class="cl-label">LinkedIn</div>
+            <div class="cl-sub">linkedin.com/in/udit-bahukhandi</div>
+          </div>
+        </div>
+        <span class="cl-arrow">→</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 Udit Bahukhandi</p>
+  <p>Built with precision — Delhi, India</p>
+</footer>
+
+</body>
+</html>
